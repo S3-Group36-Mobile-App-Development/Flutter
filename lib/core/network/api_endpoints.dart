@@ -27,4 +27,17 @@ class ApiEndpoints {
   static const createProtocolo = '/api/v1/protocolos';
   static String getProtocolo(String id) => '/api/v1/protocolos/$id';
   static String updateProtocolo(String id) => '/api/v1/protocolos/$id';
+
+  //Endpoints contactos
+  static const getContactos = '/api/v1/contactos';
+  static const createContacto = '/api/v1/contactos';
+  static String updateContacto(String id) => '/api/v1/contactos/$id';
+  static String deleteContacto(String id) => '/api/v1/contactos/$id';
+
+  //Endpoints flashcards
+  static const getFlashcards = '/api/v1/flashcards';
+  static const getFlashcardCategorias = '/api/v1/flashcards/categorias';
+
+  //Endpoints lineas de emergencia
+  static const getLineasEmergencia = '/api/v1/apoyo/lineas-emergencia';
 }
