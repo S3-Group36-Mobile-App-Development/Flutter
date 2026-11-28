@@ -53,7 +53,16 @@ class AppDatabase {
   )
 ''';
 
-  static Future<AppDatabase> open() async {
+  static Future<AppDatabase>? _instancia;
+
+  static Future<AppDatabase> open() {
+    return _instancia ??= _abrir().catchError((Object error) {
+      _instancia = null;
+      throw error;
+    });
+  }
+
+  static Future<AppDatabase> _abrir() async {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, _databaseName);
 
@@ -83,6 +92,7 @@ class AppDatabase {
   }
 
   Future<void> close() async {
+    _instancia = null;
     await database.close();
   }
 }
