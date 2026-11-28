@@ -3,7 +3,7 @@ import 'package:sqflite/sqflite.dart';
 
 class AppDatabase {
   static const String _databaseName = 'zenmind.db';
-  static const int _databaseVersion = 4;
+  static const int _databaseVersion = 5;
 
   final Database database;
 
@@ -62,6 +62,28 @@ class AppDatabase {
     )
   ''';
 
+  static const String _createSupportContacts = '''
+    CREATE TABLE IF NOT EXISTS support_contacts (
+      id TEXT PRIMARY KEY,
+      usuarioId TEXT,
+      nombre TEXT NOT NULL,
+      telefono TEXT NOT NULL,
+      relacion TEXT,
+      esContactoPanico INTEGER NOT NULL DEFAULT 0,
+      syncStatus TEXT NOT NULL DEFAULT 'synced'
+    )
+  ''';
+
+  static const String _createEmergencyLines = '''
+    CREATE TABLE IF NOT EXISTS emergency_lines (
+      id TEXT PRIMARY KEY,
+      nombre TEXT NOT NULL,
+      telefono TEXT NOT NULL,
+      pais TEXT,
+      descripcion TEXT
+    )
+  ''';
+
   static Future<AppDatabase> open() async {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, _databaseName);
@@ -75,6 +97,8 @@ class AppDatabase {
         await db.execute(_createProtocols);
         await db.execute(_createProtocolSteps);
         await db.execute(_createEmergencyContacts);
+        await db.execute(_createSupportContacts);
+        await db.execute(_createEmergencyLines);
       },
       onUpgrade: (db, oldVersion, newVersion) async {
         await db.execute(_createGameSessions);
@@ -84,6 +108,8 @@ class AppDatabase {
         await db.execute(_createProtocols);
         await db.execute(_createProtocolSteps);
         await db.execute(_createEmergencyContacts);
+        await db.execute(_createSupportContacts);
+        await db.execute(_createEmergencyLines);
       },
       onConfigure: (db) async {
         await db.execute('PRAGMA foreign_keys = ON');
