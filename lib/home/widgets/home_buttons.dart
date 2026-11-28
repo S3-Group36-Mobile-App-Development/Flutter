@@ -7,6 +7,8 @@ import 'package:zenmind/features/games/game_factory.dart';
 import 'package:zenmind/features/games/presentation/views/bubble_game_page.dart';
 import 'package:zenmind/features/panic/panic_factory.dart';
 import 'package:zenmind/features/panic/presentation/views/panic_page.dart';
+import 'package:zenmind/features/support/support_factory.dart';
+import 'package:zenmind/features/support/presentation/views/support_page.dart';
 import 'package:zenmind/features/protocols/protocol_factory.dart';
 import 'package:zenmind/features/protocols/presentation/views/protocols_page.dart';
 
@@ -53,6 +55,24 @@ class HomeButtons extends StatelessWidget {
 
     Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => ProtocolsPage(viewModel: viewModel)),
+    );
+  }
+
+  Future<void> _openSupport(BuildContext context) async {
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) =>
+          const Center(child: CircularProgressIndicator(color: AppColors.clay)),
+    );
+
+    final viewModel = await buildSupportViewModel();
+
+    if (!context.mounted) return;
+    Navigator.of(context).pop();
+
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => SupportPage(viewModel: viewModel)),
     );
   }
 
@@ -143,7 +163,7 @@ class HomeButtons extends StatelessWidget {
                 const SizedBox(height: 10),
                 SizedBox(
                   child: ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () => _openSupport(context),
                     style: ElevatedButton.styleFrom(
                       fixedSize: const Size(170, 170),
                       padding: const EdgeInsets.symmetric(
@@ -153,13 +173,13 @@ class HomeButtons extends StatelessWidget {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(15),
                       ),
-                      backgroundColor: Color(0xFFEAE6E9),
+                      backgroundColor: AppColors.leucal,
                     ),
                     child: Column(
                       children: [
                         Expanded(
                           child: Image.asset(
-                            'lib/core/assets/images/support_button(b&w).png',
+                            'lib/core/assets/images/support_button.png',
                             fit: BoxFit.contain,
                           ),
                         ),
