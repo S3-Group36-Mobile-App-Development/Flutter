@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:zenmind/core/services/conectivity_service.dart';
+import 'package:zenmind/core/services/telemetry_service.dart';
 import 'package:zenmind/core/theme/app_colors.dart';
 import 'package:zenmind/features/cuestionario/cuestionario_config.dart';
 import 'package:zenmind/features/cuestionario/cuestionario_factory.dart';
@@ -25,6 +26,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   CuestionarioRepository? _cuestionarioRepository;
+  final TelemetryService _telemetry = TelemetryService();
 
   final ConnectivityService _connectivityService = ConnectivityService();
   StreamSubscription<bool>? _connectivitySubscription;
@@ -106,7 +108,13 @@ class _HomePageState extends State<HomePage> {
                 width: double.infinity,
                 height: 120,
                 child: ElevatedButton(
-                  onPressed: _abrirCuestionario,
+                  onPressed: () {
+                    _telemetry.registrarUsoBoton(
+                      boton: 'home_checkin',
+                      usuarioId: widget.authViewModel.user?.id,
+                    );
+                    _abrirCuestionario();
+                  },
                   style: ElevatedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 24,
@@ -145,7 +153,10 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
             ),
-            HomeButtons(isAuthenticated: widget.authViewModel.isAuthenticated),
+            HomeButtons(
+              isAuthenticated: widget.authViewModel.isAuthenticated,
+              usuarioId: widget.authViewModel.user?.id,
+            ),
             const SizedBox(height: 24),
           ],
         ),

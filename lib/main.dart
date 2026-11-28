@@ -10,7 +10,7 @@ import 'features/authentication/data/repositories/auth_repository_impl.dart';
 import 'features/authentication/data/services/auth_api_service.dart';
 import 'features/authentication/presentation/viewmodels/auth_view_model.dart';
 import 'features/authentication/presentation/views/welcome_page.dart';
-import 'home/home_screen.dart';
+import 'home/main_shell.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -76,10 +76,8 @@ class _MyAppState extends State<MyApp> {
         return const Scaffold(body: Center(child: CircularProgressIndicator()));
 
       case AuthStatus.authenticated:
-        return HomePage(authViewModel: widget.authViewModel);
-
       case AuthStatus.guest:
-        return HomePage(authViewModel: widget.authViewModel);
+        return MainShell(authViewModel: widget.authViewModel);
 
       case AuthStatus.unauthenticated:
         return WelcomePage(authViewModel: widget.authViewModel);

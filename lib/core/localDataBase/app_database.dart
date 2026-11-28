@@ -1,14 +1,10 @@
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
-
 class AppDatabase {
   static const String _databaseName = 'zenmind.db';
-  static const int _databaseVersion = 5;
-
+  static const int _databaseVersion = 6;
   final Database database;
-
   AppDatabase._(this.database);
-
   static const String _createGameSessions = '''
     CREATE TABLE IF NOT EXISTS game_sessions (
       id TEXT PRIMARY KEY,
@@ -19,7 +15,6 @@ class AppDatabase {
       syncStatus TEXT NOT NULL
     )
   ''';
-
   static const String _createBreathingExercises = '''
     CREATE TABLE IF NOT EXISTS breathing_exercises (
       id TEXT PRIMARY KEY,
@@ -42,7 +37,6 @@ class AppDatabase {
     syncStatus TEXT NOT NULL DEFAULT 'synced'
   )
 ''';
-
   static const String _createProtocolSteps = '''
   CREATE TABLE IF NOT EXISTS protocol_steps (
     id TEXT PRIMARY KEY,
@@ -52,7 +46,6 @@ class AppDatabase {
     FOREIGN KEY (protocoloId) REFERENCES protocols (id) ON DELETE CASCADE
   )
 ''';
-
   static const String _createEmergencyContacts = '''
     CREATE TABLE IF NOT EXISTS emergency_contacts (
       id TEXT PRIMARY KEY,
@@ -61,7 +54,6 @@ class AppDatabase {
       relacion TEXT
     )
   ''';
-
   static const String _createSupportContacts = '''
     CREATE TABLE IF NOT EXISTS support_contacts (
       id TEXT PRIMARY KEY,
@@ -73,7 +65,6 @@ class AppDatabase {
       syncStatus TEXT NOT NULL DEFAULT 'synced'
     )
   ''';
-
   static const String _createEmergencyLines = '''
     CREATE TABLE IF NOT EXISTS emergency_lines (
       id TEXT PRIMARY KEY,
@@ -83,11 +74,29 @@ class AppDatabase {
       descripcion TEXT
     )
   ''';
-
+  static const String _createFlashcards = '''
+    CREATE TABLE IF NOT EXISTS flashcards (
+      id TEXT PRIMARY KEY,
+      temaId TEXT,
+      titulo TEXT NOT NULL,
+      contenido TEXT NOT NULL,
+      fuente TEXT,
+      likeCount INTEGER NOT NULL DEFAULT 0,
+      dislikeCount INTEGER NOT NULL DEFAULT 0
+    )
+  ''';
+  static const String _createFlashcardTemas = '''
+    CREATE TABLE IF NOT EXISTS flashcard_temas (
+      id TEXT PRIMARY KEY,
+      titulo TEXT NOT NULL,
+      categoria TEXT NOT NULL,
+      iconType TEXT,
+      cardsCount INTEGER NOT NULL DEFAULT 0
+    )
+  ''';
   static Future<AppDatabase> open() async {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, _databaseName);
-
     final database = await openDatabase(
       path,
       version: _databaseVersion,
@@ -99,6 +108,8 @@ class AppDatabase {
         await db.execute(_createEmergencyContacts);
         await db.execute(_createSupportContacts);
         await db.execute(_createEmergencyLines);
+        await db.execute(_createFlashcards);
+        await db.execute(_createFlashcardTemas);
       },
       onUpgrade: (db, oldVersion, newVersion) async {
         await db.execute(_createGameSessions);
@@ -110,15 +121,15 @@ class AppDatabase {
         await db.execute(_createEmergencyContacts);
         await db.execute(_createSupportContacts);
         await db.execute(_createEmergencyLines);
+        await db.execute(_createFlashcards);
+        await db.execute(_createFlashcardTemas);
       },
       onConfigure: (db) async {
         await db.execute('PRAGMA foreign_keys = ON');
       },
     );
-
     return AppDatabase._(database);
   }
-
   Future<void> close() async {
     await database.close();
   }
