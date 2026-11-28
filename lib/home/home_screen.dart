@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:zenmind/core/services/telemetry_service.dart';
 import 'package:zenmind/core/theme/app_colors.dart';
 import 'package:zenmind/features/cuestionario/cuestionario_config.dart';
 import 'package:zenmind/features/cuestionario/cuestionario_factory.dart';
@@ -24,6 +25,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   CuestionarioRepository? _cuestionarioRepository;
+  final TelemetryService _telemetry = TelemetryService();
 
   @override
   void initState() {
@@ -92,7 +94,13 @@ class _HomePageState extends State<HomePage> {
                 width: double.infinity,
                 height: 120,
                 child: ElevatedButton(
-                  onPressed: _abrirCuestionario,
+                  onPressed: () {
+                    _telemetry.registrarUsoBoton(
+                      boton: 'home_checkin',
+                      usuarioId: widget.authViewModel.user?.id,
+                    );
+                    _abrirCuestionario();
+                  },
                   style: ElevatedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 24,
@@ -131,7 +139,10 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
             ),
-            HomeButtons(isAuthenticated: widget.authViewModel.isAuthenticated),
+            HomeButtons(
+              isAuthenticated: widget.authViewModel.isAuthenticated,
+              usuarioId: widget.authViewModel.user?.id,
+            ),
             const SizedBox(height: 24),
           ],
         ),
@@ -150,7 +161,8 @@ class _HomePageState extends State<HomePage> {
           repositorio: repositorio,
           usuarioId: _usuarioCuestionario,
           autenticado: widget.authViewModel.isAuthenticated,
-          consentimiento: widget.authViewModel.user?.consentimientoDatos ?? false,
+          consentimiento:
+              widget.authViewModel.user?.consentimientoDatos ?? false,
         ),
       ),
     );
@@ -166,7 +178,7 @@ class _HomePageState extends State<HomePage> {
       MaterialPageRoute(
         builder: (context) => WelcomePage(authViewModel: widget.authViewModel),
       ),
-          (route) => false,
+      (route) => false,
     );
   }
 }
