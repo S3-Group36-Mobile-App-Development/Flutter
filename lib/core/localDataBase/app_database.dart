@@ -3,7 +3,7 @@ import 'package:sqflite/sqflite.dart';
 
 class AppDatabase {
   static const String _databaseName = 'zenmind.db';
-  static const int _databaseVersion = 3;
+  static const int _databaseVersion = 4;
 
   final Database database;
 
@@ -53,6 +53,15 @@ class AppDatabase {
   )
 ''';
 
+  static const String _createEmergencyContacts = '''
+    CREATE TABLE IF NOT EXISTS emergency_contacts (
+      id TEXT PRIMARY KEY,
+      nombre TEXT NOT NULL,
+      telefono TEXT NOT NULL,
+      relacion TEXT
+    )
+  ''';
+
   static Future<AppDatabase> open() async {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, _databaseName);
@@ -65,6 +74,7 @@ class AppDatabase {
         await db.execute(_createBreathingExercises);
         await db.execute(_createProtocols);
         await db.execute(_createProtocolSteps);
+        await db.execute(_createEmergencyContacts);
       },
       onUpgrade: (db, oldVersion, newVersion) async {
         await db.execute(_createGameSessions);
@@ -73,6 +83,7 @@ class AppDatabase {
         await db.execute('DROP TABLE IF EXISTS protocols');
         await db.execute(_createProtocols);
         await db.execute(_createProtocolSteps);
+        await db.execute(_createEmergencyContacts);
       },
       onConfigure: (db) async {
         await db.execute('PRAGMA foreign_keys = ON');
