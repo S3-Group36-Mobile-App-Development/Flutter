@@ -1,5 +1,6 @@
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
+
 class AppDatabase {
   static const String _databaseName = 'zenmind.db';
   static const int _databaseVersion = 6;
@@ -94,7 +95,17 @@ class AppDatabase {
       cardsCount INTEGER NOT NULL DEFAULT 0
     )
   ''';
-  static Future<AppDatabase> open() async {
+
+  static Future<AppDatabase>? _instancia;
+
+  static Future<AppDatabase> open() {
+    return _instancia ??= _abrir().catchError((Object error) {
+      _instancia = null;
+      throw error;
+    });
+  }
+
+  static Future<AppDatabase> _abrir() async {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, _databaseName);
     final database = await openDatabase(
@@ -130,7 +141,9 @@ class AppDatabase {
     );
     return AppDatabase._(database);
   }
+
   Future<void> close() async {
+    _instancia = null;
     await database.close();
   }
 }

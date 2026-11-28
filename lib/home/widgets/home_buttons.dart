@@ -31,7 +31,7 @@ class HomeButtons extends StatelessWidget {
       context: context,
       barrierDismissible: false,
       builder: (_) =>
-          const Center(child: CircularProgressIndicator(color: AppColors.clay)),
+      const Center(child: CircularProgressIndicator(color: AppColors.clay)),
     );
 
     final viewModel = await buildGameViewModel();
@@ -54,7 +54,7 @@ class HomeButtons extends StatelessWidget {
       context: context,
       barrierDismissible: false,
       builder: (_) =>
-          const Center(child: CircularProgressIndicator(color: AppColors.clay)),
+      const Center(child: CircularProgressIndicator(color: AppColors.clay)),
     );
 
     final viewModel = await buildProtocolViewModel();
@@ -126,7 +126,7 @@ class HomeButtons extends StatelessWidget {
       context: context,
       barrierDismissible: false,
       builder: (_) =>
-          const Center(child: CircularProgressIndicator(color: AppColors.clay)),
+      const Center(child: CircularProgressIndicator(color: AppColors.clay)),
     );
 
     final viewModel = await buildBreathingViewModel();
@@ -139,8 +139,20 @@ class HomeButtons extends StatelessWidget {
     );
   }
 
+  // Micro-optimización: el área de la imagen en cada botón mide ~122 x 110
+  // px lógicos, pero los PNG miden hasta 1347 px. Con cacheWidth/cacheHeight
+  // Flutter decodifica cada imagen al tamaño en pantalla y no a su tamaño
+  // original. Las horizontales se limitan por ancho y las cuadradas o
+  // verticales por alto.
+  static const double _anchoLogicoImagen = 130;
+  static const double _altoLogicoImagen = 110;
+
   @override
   Widget build(BuildContext context) {
+    final dpr = MediaQuery.devicePixelRatioOf(context);
+    final anchoImagen = (_anchoLogicoImagen * dpr).round();
+    final altoImagen = (_altoLogicoImagen * dpr).round();
+
     return Column(
       children: [
         const SizedBox(height: 30),
@@ -172,6 +184,7 @@ class HomeButtons extends StatelessWidget {
                           child: Image.asset(
                             'lib/core/assets/images/panic_button.png',
                             fit: BoxFit.contain,
+                            cacheHeight: altoImagen,
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -214,6 +227,7 @@ class HomeButtons extends StatelessWidget {
                           child: Image.asset(
                             'lib/core/assets/images/support_button.png',
                             fit: BoxFit.contain,
+                            cacheWidth: anchoImagen,
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -256,6 +270,7 @@ class HomeButtons extends StatelessWidget {
                           child: Image.asset(
                             'lib/core/assets/images/flashcards_button.png',
                             fit: BoxFit.contain,
+                            cacheWidth: anchoImagen,
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -302,6 +317,7 @@ class HomeButtons extends StatelessWidget {
                           child: Image.asset(
                             'lib/core/assets/images/breathing_button.png',
                             fit: BoxFit.contain,
+                            cacheHeight: altoImagen,
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -344,6 +360,7 @@ class HomeButtons extends StatelessWidget {
                           child: Image.asset(
                             'lib/core/assets/images/protocols_button.png',
                             fit: BoxFit.contain,
+                            cacheHeight: altoImagen,
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -386,6 +403,7 @@ class HomeButtons extends StatelessWidget {
                           child: Image.asset(
                             'lib/core/assets/images/games_button.png',
                             fit: BoxFit.contain,
+                            cacheWidth: anchoImagen,
                           ),
                         ),
                         const SizedBox(height: 8),
