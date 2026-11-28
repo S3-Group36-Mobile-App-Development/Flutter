@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:zenmind/core/theme/app_colors.dart';
+import 'package:zenmind/core/utils/contact_validators.dart';
 
 import '../viewmodels/panic_view_model.dart';
 
@@ -372,6 +373,7 @@ class _ContactFormPage extends StatefulWidget {
 }
 
 class _ContactFormPageState extends State<_ContactFormPage> {
+  final _formKey = GlobalKey<FormState>();
   late final TextEditingController _nombreController;
   late final TextEditingController _telefonoController;
   late final TextEditingController _relacionController;
@@ -395,12 +397,9 @@ class _ContactFormPageState extends State<_ContactFormPage> {
     super.dispose();
   }
 
-  bool get _isValid {
-    return _nombreController.text.trim().isNotEmpty &&
-        _telefonoController.text.trim().isNotEmpty;
-  }
-
   Future<void> _save() async {
+    if (!_formKey.currentState!.validate()) return;
+
     final ok = await widget.viewModel.saveContact(
       nombre: _nombreController.text,
       telefono: _telefonoController.text,
@@ -440,64 +439,70 @@ class _ContactFormPageState extends State<_ContactFormPage> {
         child: Column(
           children: [
             Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-                children: [
-                  Text(
-                    '¿A quién llamamos?',
-                    style: GoogleFonts.shortStack(
-                      fontSize: 16,
-                      color: AppColors.coffe,
+              child: Form(
+                key: _formKey,
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+                  children: [
+                    Text(
+                      '¿A quién llamamos?',
+                      style: GoogleFonts.shortStack(
+                        fontSize: 16,
+                        color: AppColors.coffe,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  TextField(
-                    controller: _nombreController,
-                    onChanged: (_) => setState(() {}),
-                    style: GoogleFonts.livvic(
-                      fontSize: 16,
-                      color: AppColors.coffe,
+                    const SizedBox(height: 8),
+                    TextFormField(
+                      controller: _nombreController,
+                      maxLength: 50,
+                      validator: ContactValidators.name,
+                      style: GoogleFonts.livvic(
+                        fontSize: 16,
+                        color: AppColors.coffe,
+                      ),
+                      decoration: _inputDecoration('Ej. Mamá'),
                     ),
-                    decoration: _inputDecoration('Ej. Mamá'),
-                  ),
-                  const SizedBox(height: 24),
-                  Text(
-                    'Número de teléfono',
-                    style: GoogleFonts.shortStack(
-                      fontSize: 16,
-                      color: AppColors.coffe,
+                    const SizedBox(height: 16),
+                    Text(
+                      'Número de teléfono',
+                      style: GoogleFonts.shortStack(
+                        fontSize: 16,
+                        color: AppColors.coffe,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  TextField(
-                    controller: _telefonoController,
-                    onChanged: (_) => setState(() {}),
-                    keyboardType: TextInputType.phone,
-                    style: GoogleFonts.livvic(
-                      fontSize: 16,
-                      color: AppColors.coffe,
+                    const SizedBox(height: 8),
+                    TextFormField(
+                      controller: _telefonoController,
+                      keyboardType: TextInputType.phone,
+                      maxLength: 20,
+                      validator: ContactValidators.phone,
+                      style: GoogleFonts.livvic(
+                        fontSize: 16,
+                        color: AppColors.coffe,
+                      ),
+                      decoration: _inputDecoration('Ej. 3001234567'),
                     ),
-                    decoration: _inputDecoration('Ej. 3001234567'),
-                  ),
-                  const SizedBox(height: 24),
-                  Text(
-                    'Relación (opcional)',
-                    style: GoogleFonts.shortStack(
-                      fontSize: 16,
-                      color: AppColors.coffe,
+                    const SizedBox(height: 16),
+                    Text(
+                      'Relación (opcional)',
+                      style: GoogleFonts.shortStack(
+                        fontSize: 16,
+                        color: AppColors.coffe,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  TextField(
-                    controller: _relacionController,
-                    onChanged: (_) => setState(() {}),
-                    style: GoogleFonts.livvic(
-                      fontSize: 16,
-                      color: AppColors.coffe,
+                    const SizedBox(height: 8),
+                    TextFormField(
+                      controller: _relacionController,
+                      maxLength: 30,
+                      validator: ContactValidators.relation,
+                      style: GoogleFonts.livvic(
+                        fontSize: 16,
+                        color: AppColors.coffe,
+                      ),
+                      decoration: _inputDecoration('Ej. Terapeuta, hermano...'),
                     ),
-                    decoration: _inputDecoration('Ej. Terapeuta, hermano...'),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
             _buildSaveButton(),
@@ -517,7 +522,7 @@ class _ContactFormPageState extends State<_ContactFormPage> {
         width: double.infinity,
         height: 52,
         child: ElevatedButton(
-          onPressed: _isValid && !isSaving ? _save : null,
+          onPressed: isSaving ? null : _save,
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.clay,
             foregroundColor: AppColors.coffe,
@@ -547,6 +552,7 @@ class _ContactFormPageState extends State<_ContactFormPage> {
   InputDecoration _inputDecoration(String hint) {
     return InputDecoration(
       hintText: hint,
+      counterText: '',
       hintStyle: GoogleFonts.livvic(
         fontSize: 16,
         color: AppColors.coffe.withValues(alpha: 0.5),
