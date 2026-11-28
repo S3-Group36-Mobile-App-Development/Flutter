@@ -6,8 +6,6 @@ class PanicLocalService {
 
   PanicLocalService({required this._localdatabase});
 
-  // Guarda el contacto de emergencia. Solo mantenemos uno,
-  // por lo que reemplazamos el existente al guardar.
   Future<void> saveContact(EmergencyContactModel contact) async {
     await _localdatabase.database.delete('emergency_contacts');
     await _localdatabase.database.insert(

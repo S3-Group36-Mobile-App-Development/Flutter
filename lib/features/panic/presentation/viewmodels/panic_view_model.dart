@@ -160,7 +160,6 @@ class PanicViewModel extends ChangeNotifier {
     }
   }
 
-  // Oculta el mensaje automáticamente tras 10 segundos.
   void _scheduleMessageDismiss() {
     _messageTimer?.cancel();
     _messageTimer = Timer(const Duration(seconds: 10), () {
