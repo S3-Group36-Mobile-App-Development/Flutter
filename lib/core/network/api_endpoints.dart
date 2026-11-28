@@ -28,4 +28,10 @@ class ApiEndpoints {
   static const getAllProtocolos = '/api/v1/protocolos';
   static const createProtocolo = '/api/v1/protocolos';
   static String updateProtocolo(String id) => '/api/v1/protocolos/$id';
+  //Endpoints flashcards
+  static const getFlashcardTemas = '/api/v1/flashcards/temas';
+  static String getFlashcardTema(String id) => '/api/v1/flashcards/temas/$id';
+
+  //Endpoints telemetria
+  static const telemetriaEventos = '/api/v1/telemetria/eventos';
 }
