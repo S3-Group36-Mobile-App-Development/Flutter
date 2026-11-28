@@ -18,7 +18,7 @@ class HomeButtons extends StatelessWidget {
       context: context,
       barrierDismissible: false,
       builder: (_) =>
-          const Center(child: CircularProgressIndicator(color: AppColors.clay)),
+      const Center(child: CircularProgressIndicator(color: AppColors.clay)),
     );
 
     final viewModel = await buildGameViewModel();
@@ -41,7 +41,7 @@ class HomeButtons extends StatelessWidget {
       context: context,
       barrierDismissible: false,
       builder: (_) =>
-          const Center(child: CircularProgressIndicator(color: AppColors.clay)),
+      const Center(child: CircularProgressIndicator(color: AppColors.clay)),
     );
 
     final viewModel = await buildProtocolViewModel();
@@ -59,7 +59,7 @@ class HomeButtons extends StatelessWidget {
       context: context,
       barrierDismissible: false,
       builder: (_) =>
-          const Center(child: CircularProgressIndicator(color: AppColors.clay)),
+      const Center(child: CircularProgressIndicator(color: AppColors.clay)),
     );
 
     final viewModel = await buildBreathingViewModel();
@@ -72,8 +72,13 @@ class HomeButtons extends StatelessWidget {
     );
   }
 
+  static const double _anchoLogicoImagen = 130;
+
   @override
   Widget build(BuildContext context) {
+    final anchoImagen =
+    (_anchoLogicoImagen * MediaQuery.devicePixelRatioOf(context)).round();
+
     return Column(
       children: [
         const SizedBox(height: 30),
@@ -102,6 +107,7 @@ class HomeButtons extends StatelessWidget {
                           child: Image.asset(
                             'lib/core/assets/images/panic_button(b&w).png',
                             fit: BoxFit.contain,
+                            cacheWidth: anchoImagen,
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -141,6 +147,7 @@ class HomeButtons extends StatelessWidget {
                           child: Image.asset(
                             'lib/core/assets/images/support_button(b&w).png',
                             fit: BoxFit.contain,
+                            cacheWidth: anchoImagen,
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -180,6 +187,7 @@ class HomeButtons extends StatelessWidget {
                           child: Image.asset(
                             'lib/core/assets/images/flashcards_button(b&w).png',
                             fit: BoxFit.contain,
+                            cacheWidth: anchoImagen,
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -223,6 +231,7 @@ class HomeButtons extends StatelessWidget {
                           child: Image.asset(
                             'lib/core/assets/images/breathing_button.png',
                             fit: BoxFit.contain,
+                            cacheWidth: anchoImagen,
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -262,6 +271,7 @@ class HomeButtons extends StatelessWidget {
                           child: Image.asset(
                             'lib/core/assets/images/protocols_button.png',
                             fit: BoxFit.contain,
+                            cacheWidth: anchoImagen,
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -301,6 +311,7 @@ class HomeButtons extends StatelessWidget {
                           child: Image.asset(
                             'lib/core/assets/images/games_button.png',
                             fit: BoxFit.contain,
+                            cacheWidth: anchoImagen,
                           ),
                         ),
                         const SizedBox(height: 8),
