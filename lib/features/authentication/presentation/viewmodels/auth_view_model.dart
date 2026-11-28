@@ -167,6 +167,12 @@ class AuthViewModel extends ChangeNotifier {
     }
   }
 
+  void updateCurrentUser(User user) {
+    if (!isAuthenticated) return;
+    _user = user;
+    notifyListeners();
+  }
+
   void setUnauthenticated() {
     _user = null;
     _errorMessage = null;

@@ -11,6 +11,8 @@ class ApiEndpoints {
   static const cuestionarios = '/api/v1/chequeos';
   static const profile = '/api/v1/usuarios/me';
   static const flashcards = '/api/v1/flashcards';
+  static const profileInstitution = '/api/v1/usuarios/me/institucion';
+  static const institutions = '/api/v1/instituciones';
 
   //Endpoints Breathing
   static const getExercices = '/api/v1/respira/ejercicios';
