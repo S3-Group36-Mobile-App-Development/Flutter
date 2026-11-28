@@ -5,6 +5,8 @@ import 'package:zenmind/features/breathing/breathing_factory.dart';
 import 'package:zenmind/features/breathing/presentation/views/breathing_page.dart';
 import 'package:zenmind/features/games/game_factory.dart';
 import 'package:zenmind/features/games/presentation/views/bubble_game_page.dart';
+import 'package:zenmind/features/panic/panic_factory.dart';
+import 'package:zenmind/features/panic/presentation/views/panic_page.dart';
 import 'package:zenmind/features/protocols/protocol_factory.dart';
 import 'package:zenmind/features/protocols/presentation/views/protocols_page.dart';
 
@@ -54,6 +56,24 @@ class HomeButtons extends StatelessWidget {
     );
   }
 
+  Future<void> _openPanic(BuildContext context) async {
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) =>
+          const Center(child: CircularProgressIndicator(color: AppColors.clay)),
+    );
+
+    final viewModel = await buildPanicViewModel();
+
+    if (!context.mounted) return;
+    Navigator.of(context).pop();
+
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => PanicPage(viewModel: viewModel)));
+  }
+
   Future<void> _openBreathing(BuildContext context) async {
     showDialog<void>(
       context: context,
@@ -84,7 +104,7 @@ class HomeButtons extends StatelessWidget {
               children: [
                 SizedBox(
                   child: ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () => _openPanic(context),
                     style: ElevatedButton.styleFrom(
                       fixedSize: const Size(170, 170),
                       padding: const EdgeInsets.symmetric(
@@ -94,13 +114,13 @@ class HomeButtons extends StatelessWidget {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(15),
                       ),
-                      backgroundColor: Color(0xFF9D99A6),
+                      backgroundColor: AppColors.clay,
                     ),
                     child: Column(
                       children: [
                         Expanded(
                           child: Image.asset(
-                            'lib/core/assets/images/panic_button(b&w).png',
+                            'lib/core/assets/images/panic_button.png',
                             fit: BoxFit.contain,
                           ),
                         ),
